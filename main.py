@@ -40,6 +40,8 @@ def write_entry(out_dir):
     """
     if len(APOLOGY) > MAX_CHARS:
         raise ValueError("apology is over 120 characters")
+    if "\n" in APOLOGY or "\r" in APOLOGY:
+        raise ValueError("apology must be a single line")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "wb") as f:
